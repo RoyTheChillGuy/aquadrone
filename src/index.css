@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222 47% 6%;
+    --foreground: 210 40% 95%;
+
+    --card: 222 40% 10%;
+    --card-foreground: 210 40% 95%;
+
+    --popover: 222 40% 10%;
+    --popover-foreground: 210 40% 95%;
+
+    --primary: 190 95% 50%;
+    --primary-foreground: 222 47% 6%;
+
+    --secondary: 270 80% 60%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 30% 15%;
+    --muted-foreground: 215 20% 55%;
+
+    --accent: 270 70% 55%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 30% 18%;
+    --input: 222 30% 18%;
+    --ring: 190 95% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --cyan: 190 95% 50%;
+    --neon-purple: 270 80% 60%;
+    --navy: 222 47% 11%;
+    --navy-deep: 222 47% 6%;
+    --status-good: 142 76% 45%;
+    --status-warning: 38 92% 55%;
+    --status-danger: 0 84% 60%;
+
+    --glass-bg: 222 40% 10% / 0.6;
+    --glass-border: 222 30% 25% / 0.3;
+
+    --gradient-hero: linear-gradient(135deg, hsl(222 47% 6%) 0%, hsl(240 30% 12%) 50%, hsl(222 47% 6%) 100%);
+    --gradient-cyan: linear-gradient(135deg, hsl(190 95% 50%), hsl(200 90% 60%));
+    --gradient-purple: linear-gradient(135deg, hsl(270 80% 60%), hsl(280 90% 70%));
+    --gradient-card: linear-gradient(135deg, hsl(222 40% 12% / 0.8), hsl(222 40% 8% / 0.6));
+
+    --shadow-cyan: 0 0 30px -5px hsl(190 95% 50% / 0.3);
+    --shadow-purple: 0 0 30px -5px hsl(270 80% 60% / 0.3);
+    --shadow-card: 0 8px 32px -8px hsl(0 0% 0% / 0.4);
+
+    --sidebar-background: 222 40% 8%;
+    --sidebar-foreground: 210 40% 95%;
+    --sidebar-primary: 190 95% 50%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 15%;
+    --sidebar-accent-foreground: 210 40% 95%;
+    --sidebar-border: 222 30% 18%;
+    --sidebar-ring: 190 95% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Orbitron', sans-serif;
+  }
+  .glass {
+    background: hsl(var(--glass-bg));
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--glass-border));
+  }
+  .glass-strong {
+    background: hsl(222 40% 12% / 0.85);
+    backdrop-filter: blur(24px);
+    border: 1px solid hsl(222 30% 25% / 0.5);
+  }
+  .gradient-text-cyan {
+    background: linear-gradient(135deg, hsl(190 95% 50%), hsl(200 90% 65%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .gradient-text-purple {
+    background: linear-gradient(135deg, hsl(270 80% 60%), hsl(290 80% 70%));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .glow-cyan {
+    box-shadow: 0 0 20px -5px hsl(190 95% 50% / 0.4), 0 0 60px -15px hsl(190 95% 50% / 0.2);
+  }
+  .glow-purple {
+    box-shadow: 0 0 20px -5px hsl(270 80% 60% / 0.4), 0 0 60px -15px hsl(270 80% 60% / 0.2);
+  }
+  .topo-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5c13.807 0 25 11.193 25 25S43.807 55 30 55 5 43.807 5 30 16.193 5 30 5zm0 10c-8.284 0-15 6.716-15 15s6.716 15 15 15 15-6.716 15-15-6.716-15-15-15zm0 10a5 5 0 110 10 5 5 0 010-10z' fill='none' stroke='%231a2744' stroke-width='0.5'/%3E%3C/svg%3E");
+  }
+  .grid-pattern {
+    background-image: 
+      linear-gradient(hsl(222 30% 15% / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(222 30% 15% / 0.3) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+}
